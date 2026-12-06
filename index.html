@@ -249,6 +249,8 @@
           <span class="pill code">PG10</span>
           <span class="pill code">CL16</span>
           <span class="pill code">CS55</span>
+          <span class="pill code" style="display: none;" data-ch6>NR6</span>
+          <span class="pill code" style="display: none;" data-ch6>LH44</span>
         </div>
       </div>
     </div>
@@ -343,5 +345,12 @@
       }
     });
   </script>
+  <script>
+  if (localStorage.getItem('unlocked_ch6') === 'true') {
+    document.querySelectorAll('[data-ch6]').forEach(el => {
+      el.style.display = '';
+    });
+  }
+</script>
 </body>
 </html>
