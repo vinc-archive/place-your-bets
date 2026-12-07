@@ -1,1 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Архив СБ: CL16 — Place Your Bets</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0d0c;
+      --bg-felt: #101915;
+      --card-bg: #121514;
+      --gold: #d4af37;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --gold-glow: rgba(212, 175, 55, 0.08);
+      --text-main: #e4e1d8;
+      --text-muted: #8c8a82;
+      --border: rgba(255, 255, 255, 0.08);
+      --stamp-green: #4e8c6f;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, var(--bg-felt) 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 48px 24px 96px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-back:hover {
+      color: var(--gold);
+    }
+
+    .dossier-card {
+      background: rgba(18, 21, 20, 0.85);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 32px 28px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .dossier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .file-index {
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .char-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: #f5f2eb;
+    }
+
+    .char-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .stamp {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stamp-green);
+      border: 1.5px solid var(--stamp-green);
+      padding: 5px 10px;
+      border-radius: 4px;
+      transform: rotate(3deg);
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    .profile-top {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .photo-box {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0d100f;
+      aspect-ratio: 3 / 4;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.04) saturate(0.92);
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(11, 13, 12, 0.92));
+      padding: 16px 10px 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .bio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+    }
+
+    .bio-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .bio-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .bio-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .bio-value {
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .section-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Блок паутинки */
+    .radar-section {
+      background: rgba(11, 13, 12, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .radar-svg-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .radar-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 6px;
+    }
+
+    .stat-name {
+      color: #d6d3c9;
+    }
+
+    .stat-score {
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Протокол СБ */
+    .protocol-note {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--text-main);
+      background: rgba(11, 13, 12, 0.55);
+      border-left: 2px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 32px 16px 72px; }
+      .dossier-card { padding: 22px 18px; }
+      .char-name { font-size: 32px; }
+      .profile-top { grid-template-columns: 1fr; }
+      .photo-box { max-width: 210px; margin: 0 auto; }
+      .radar-section { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { display: none !important; }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
+
+  <div class="container">
+    <a href="index.html" class="nav-back">← Вернуться к оглавлению</a>
+
+    <div class="dossier-card" id="cl16">
+      <div class="dossier-header">
+        <div>
+          <div class="file-index">Архив СБ · Личное дело № 016 · Код CL16</div>
+          <h1 class="char-name">Шарль Леклер</h1>
+          <div class="char-sub">Персонал VIP-блока · Ночная смена</div>
+        </div>
+        <div class="stamp">Допуск: чист</div>
+      </div>
+
+      <div class="profile-top">
+        <div class="photo-box">
+          <img src="cl16.jpg" alt="CL16">
+          <div class="photo-caption">Кадр СБ · Сектор VIP</div>
+        </div>
+
+        <div class="bio-list">
+          <div class="bio-row">
+            <span class="bio-label">Дата рождения / Рост</span>
+            <span class="bio-value">16 октября 1997 (Весы) · 180 см</span>
+          </div>
+          <div class="bio-row">
+            <span class="bio-label">Должность и зона</span>
+            <span class="bio-value">Старший официант VIP-зала, обслуживание закрытых столов и лаунжа</span>
+          </div>
+          <div class="bio-row">
+            <span class="bio-label">Напарник по смене</span>
+            <span class="bio-value">Карлос Саинз (CS55) — барная стойка</span>
+          </div>
+        </div>
+      </div>
+
+       <div class="section-title">Оценка профиля (Протокол СБ)</div>
+      <div class="radar-section">
+        <div class="radar-svg-wrap">
+          <svg width="240" height="220" viewBox="0 0 260 240">
+            <polygon points="130,30 208,75 208,165 130,210 52,165 52,75" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <polygon points="130,57 185,88.5 185,151.5 130,183 75,151.5 75,88.5" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <polygon points="130,84 161,102 161,138 130,156 99,138 99,102" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="130" y1="30" x2="130" y2="210" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <line x1="52" y1="75" x2="208" y2="165" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <line x1="208" y1="75" x2="52" y2="165" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <polygon points="130,66 208,75 153.4,133.5 130,210 122.2,124.5 67.6,84" fill="rgba(212, 175, 55, 0.22)" stroke="#d4af37" stroke-width="2"/>
+            <circle cx="130" cy="66" r="3.5" fill="#d4af37"/>
+            <circle cx="208" cy="75" r="3.5" fill="#d4af37"/>
+            <circle cx="153.4" cy="133.5" r="3.5" fill="#d4af37"/>
+            <circle cx="130" cy="210" r="3.5" fill="#d4af37"/>
+            <circle cx="122.2" cy="124.5" r="3.5" fill="#d4af37"/>
+            <circle cx="67.6" cy="84" r="3.5" fill="#d4af37"/>
