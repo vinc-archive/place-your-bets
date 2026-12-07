@@ -324,7 +324,7 @@
         </div>
       </div>
 
-       <div class="section-title">Оценка профиля (Протокол СБ)</div>
+            <div class="section-title">Оценка профиля (Протокол НСБ)</div>
       <div class="radar-section">
         <div class="radar-svg-wrap">
           <svg width="240" height="220" viewBox="0 0 260 240">
@@ -341,3 +341,41 @@
             <circle cx="130" cy="210" r="3.5" fill="#d4af37"/>
             <circle cx="122.2" cy="124.5" r="3.5" fill="#d4af37"/>
             <circle cx="67.6" cy="84" r="3.5" fill="#d4af37"/>
+            <text x="130" y="18" fill="#8c8a82" font-family="Inter, sans-serif" font-size="9.5" text-anchor="middle">АНАЛИТИКА</text>
+            <text x="216" y="72" fill="#8c8a82" font-family="Inter, sans-serif" font-size="9.5" text-anchor="start">ВЫДЕРЖКА</text>
+            <text x="216" y="172" fill="#8c8a82" font-family="Inter, sans-serif" font-size="9.5" text-anchor="start">РИСК</text>
+            <text x="130" y="228" fill="#8c8a82" font-family="Inter, sans-serif" font-size="9.5" text-anchor="middle">РЕГЛАМЕНТ</text>
+            <text x="44" y="172" fill="#8c8a82" font-family="Inter, sans-serif" font-size="9.5" text-anchor="end">УГРОЗА</text>
+            <text x="44" y="72" fill="#8c8a82" font-family="Inter, sans-serif" font-size="9.5" text-anchor="end">ЛОЯЛЬНОСТЬ</text>
+          </svg>
+        </div>
+
+        <div class="radar-stats">
+          <div class="stat-line"><span class="stat-name">Аналитика</span><span class="stat-score">6 / 10</span></div>
+          <div class="stat-line"><span class="stat-name">Выдержка</span><span class="stat-score">10 / 10</span></div>
+          <div class="stat-line"><span class="stat-name">Риск</span><span class="stat-score">3 / 10</span></div>
+          <div class="stat-line"><span class="stat-name">Регламент</span><span class="stat-score">10 / 10</span></div>
+          <div class="stat-line"><span class="stat-name">Угроза</span><span class="stat-score">1 / 10</span></div>
+          <div class="stat-line"><span class="stat-name">Лояльность</span><span class="stat-score">8 / 10</span></div>
+        </div>
+      </div>
+
+      <div class="section-title">Служебная заметка СБ</div>
+      <div class="protocol-note">
+        Образцовый сотрудник ночной смены. В критических ситуациях действует без паники и лишних вопросов, строгую субординацию держит до закрытия дверей. Рекомендован к работе на закрытых столах с повышенным уровнем допуска.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && ['c', 'C', 'с', 'С', 'a', 'A', 'ф', 'Ф', 'u', 'U', 's', 'S', 'p', 'P'].includes(e.key)) {
+        e.preventDefault();
+      }
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key))) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
