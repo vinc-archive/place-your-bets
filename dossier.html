@@ -592,19 +592,29 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
     <style>
+      #gr63 .protocol-note {
+        position: relative;
+        padding-bottom: 48px;
+      }
       .nico-note {
-        margin-top: 14px;
-        padding-top: 10px;
-        border-top: 1px dashed rgba(212, 175, 55, 0.18);
+        position: absolute;
+        right: 18px;
+        bottom: 10px;
+        max-width: 340px;
+        text-align: right;
         font-family: 'Marck Script', cursive;
-        font-size: 18px;
-        line-height: 1.5;
-        color: rgba(212, 175, 55, 0.52);
-        transform: rotate(-0.6deg);
+        font-size: 16.5px;
+        line-height: 1.35;
+        color: rgba(176, 174, 168, 0.45);
+        transform: rotate(-1.8deg);
         transition: color 0.3s ease;
       }
       .nico-note:hover {
-        color: rgba(212, 175, 55, 0.88);
+        color: rgba(215, 213, 206, 0.85);
+      }
+      @media (max-width: 600px) {
+        #gr63 .protocol-note { padding-bottom: 16px; }
+        .nico-note { position: static; max-width: 100%; margin-top: 10px; }
       }
     </style>
 
