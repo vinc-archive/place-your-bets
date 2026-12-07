@@ -63,7 +63,45 @@
     .nav-back:hover {
       color: var(--gold);
     }
+.code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
 
+    .code-tab {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .code-tab:hover {
+      border-color: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    .code-tab.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: var(--gold-glow);
+      font-weight: 600;
+    }
+
+    .dossier-card {
+      display: none;
+    }
+
+    .dossier-card.active {
+      display: block;
+    }
     .dossier-card {
       background: rgba(18, 21, 20, 0.85);
       border: 1px solid var(--gold-dim);
@@ -287,7 +325,11 @@
 
   <div class="container">
     <a href="index.html" class="nav-back">← Вернуться к оглавлению</a>
-
+<div class="code-tabs" id="codeTabs">
+      <button type="button" class="code-tab active" data-target="cl16">CL16</button>
+      <button type="button" class="code-tab" data-target="cs55">CS55</button>
+    </div>
+    
     <div class="dossier-card" id="cl16">
       <div class="dossier-header">
         <div>
